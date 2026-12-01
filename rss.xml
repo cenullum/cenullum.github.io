@@ -5,9 +5,19 @@
         <description>Oyun geliştirme, pixel art ve indie oyun dünyasından yazılar</description>
         <link>https://cenullum.com</link>
         <language>tr</language>
-        <lastBuildDate>Thu, 19 Sep 2025 12:00:00 +0000</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0000</lastBuildDate>
         <atom:link href="https://cenullum.com/rss.xml" rel="self" type="application/rss+xml"/>
         
+        <item>
+            <title>Mine Mage Minion 0.2.0: Spell Books, Crafting, Procedjinn and the Queen Bee</title>
+            <description>Major update: Procedjinn the djinn merchant, generated loot, crafting and runes, spell books, new enemies and a Queen Bee boss fight.</description>
+            <link>https://cenullum.com/blogs/mmm_major_update_020/</link>
+            <guid isPermaLink="true">https://cenullum.com/blogs/mmm_major_update_020/</guid>
+            <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+            <category>Mine Mage Minion</category>
+            <enclosure url="https://cenullum.com/mine_mage_minion.webp" type="image/webp" length="0"/>
+        </item>
+
         <item>
             <title>Hello World!</title>
             <description>My first blog post! About my game development journey and future plans.</description>

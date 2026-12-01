@@ -40,5 +40,6 @@ Monochrome, near-black background with layered dark-gray surfaces, white text, g
 
 ## Tools
 - `image_localizer/index.html` — "Localization Image Composer": single-file, offline, no-dependency browser tool for generating localized game images (text/image/rect layers, multi-page, multi-language, font + localization import, ZIP export). All logic, ZIP writing, and font cmap parsing are implemented in-file with no external libraries.
-</content>
-</invoke>
+
+## Blogs
+When adding a blog post, follow the checklist in `blogs/README.md`: create `blogs/<slug>/index.html` (theme from `blogs/hello_world/index.html`), then add the post to `index.html` (homepage blog list, both TR and EN blocks, newest first, max 5), `blogs/index.html` (TR + EN), `rss.xml` and `sitemap.xml`. Game-update posts get a breathing "Wishlist on Steam" CTA at top and bottom (see `blogs/mmm_major_update_020/index.html`).

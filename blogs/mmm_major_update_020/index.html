@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mine Mage Minion 0.2.0: Spell Books, Crafting, Procedjinn and the Queen Bee — Cenker Cennet</title>
+    <meta name="description" content="Mine Mage Minion major update 0.2.0: a djinn merchant, generated loot, crafting and runes, spell books, new enemies and a Queen Bee boss fight.">
+    <meta name="keywords" content="mine mage minion, update, 0.2.0, patch notes, devlog, indie game, steam, bevy, cenker cennet, cenullum">
+    <meta name="author" content="Cenker Cennet">
+    <meta property="og:title" content="Mine Mage Minion 0.2.0: Spell Books, Crafting, Procedjinn and the Queen Bee">
+    <meta property="og:description" content="Mine Mage Minion major update 0.2.0: a djinn merchant, generated loot, crafting and runes, spell books, new enemies and a Queen Bee boss fight.">
+    <meta property="og:url" content="https://cenullum.com/blogs/mmm_major_update_020/">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://cenullum.com/mine_mage_minion.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mine Mage Minion 0.2.0: Spell Books, Crafting, Procedjinn and the Queen Bee">
+    <meta name="twitter:description" content="Mine Mage Minion major update 0.2.0: a djinn merchant, generated loot, crafting and runes, spell books, new enemies and a Queen Bee boss fight.">
+    <meta name="twitter:image" content="https://cenullum.com/mine_mage_minion.webp">
+    <link rel="canonical" href="https://cenullum.com/blogs/mmm_major_update_020/">
+    <link rel="alternate" type="application/rss+xml" title="Cenker Cennet - Blog" href="https://cenullum.com/rss.xml">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6b7280;
+            --secondary-color: #4b5563;
+            --accent-color: #9ca3af;
+            --dark-bg: #050505;
+            --light-bg: #19191b;
+            --text-light: #fff;
+            --text-dark: #333;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        body {
+            font-family: Verdana, Geneva, 'DejaVu Sans', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background: var(--dark-bg);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        }
+
+        /* Topbar */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            background: var(--dark-bg);
+            border-bottom: 1px solid var(--primary-color);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--light-bg);
+            border: 1px solid var(--primary-color);
+            border-radius: 3px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            padding: 8px 12px;
+            background: var(--light-bg);
+            border: 1px solid var(--primary-color);
+            border-radius: 3px;
+            color: var(--text-light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: Verdana, Geneva, 'DejaVu Sans', Arial, sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Content */
+        .content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 90px 20px 60px;
+        }
+
+        .blog-header {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--primary-color);
+        }
+
+        .blog-title {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-light);
+            line-height: 1.2;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-color);
+            font-size: 0.85rem;
+        }
+
+        .blog-category {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .blog-body {
+            background: var(--light-bg);
+            border-radius: 3px;
+            padding: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        .blog-body h2 {
+            font-size: 1.6rem;
+            margin: 28px 0 12px;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+
+        .blog-body h3 {
+            font-size: 1.25rem;
+            margin: 20px 0 8px;
+            color: var(--text-light);
+        }
+
+        .blog-body p {
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+
+        .blog-body ul {
+            margin: 12px 0 12px 20px;
+        }
+
+        .blog-body li {
+            margin-bottom: 6px;
+        }
+
+        .blog-body blockquote {
+            border-left: 3px solid var(--primary-color);
+            padding-left: 16px;
+            margin: 16px 0;
+            font-style: italic;
+            color: var(--accent-color);
+        }
+
+        .blog-body a {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .blog-body a:hover {
+            color: var(--text-light);
+            border-bottom-color: var(--accent-color);
+        }
+
+        .blog-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 3px;
+            margin: 20px 0;
+            display: block;
+            box-shadow: var(--shadow);
+        }
+
+        .rss-row {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--primary-color);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+            background: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 10px 12px;
+            }
+
+            .content {
+                padding: 76px 16px 40px;
+            }
+
+            .blog-body {
+                padding: 24px 16px;
+            }
+        }
+
+        /* Wishlist CTA */
+        .wishlist-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--light-bg);
+            border: 1px solid var(--primary-color);
+            border-radius: 3px;
+            padding: 20px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-box:hover {
+            border-color: var(--accent-color);
+        }
+
+        .wishlist-box.bottom {
+            margin: 36px 0 0;
+        }
+
+        .wishlist-cover {
+            width: 96px;
+            height: auto;
+            border-radius: 3px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow);
+        }
+
+        .wishlist-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .wishlist-sub {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin: 0 !important;
+        }
+
+        .wishlist-btn {
+            font-size: 1.05rem;
+            padding: 12px 26px;
+            border: 1px solid var(--accent-color);
+            animation: breathe 3.2s ease-in-out infinite;
+        }
+
+        .wishlist-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .blog-body a.wishlist-btn,
+        .blog-body a.wishlist-btn:hover {
+            color: #fff;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .wishlist-btn:hover {
+            animation-play-state: paused;
+            background: var(--secondary-color);
+        }
+
+
+        /* Topic cards */
+        .blog-body {
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .post-section {
+            background: var(--light-bg);
+            border: 1px solid var(--primary-color);
+            border-radius: 3px;
+            padding: 24px 28px 14px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .post-section:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .post-section figure {
+            margin: 0 0 16px;
+        }
+
+        .post-section .blog-image {
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .post-section h2 {
+            margin-top: 4px;
+        }
+
+        .post-section ul:last-child {
+            margin-bottom: 10px;
+        }
+
+        .post-outro {
+            text-align: center;
+            color: var(--accent-color);
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .post-section {
+                padding: 16px 16px 8px;
+            }
+        }
+
+        @keyframes breathe {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 22px rgba(255, 255, 255, 0.18);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .wishlist-btn { animation: none; }
+        }
+
+        .blog-body figure {
+            margin: 20px 0;
+        }
+
+        .blog-body h2:first-of-type {
+            margin-top: 8px;
+        }
+
+        .blog-body strong {
+            color: var(--text-light);
+        }
+
+        @media (max-width: 480px) {
+            .wishlist-box {
+                flex-direction: column;
+                text-align: center;
+            }
+            .wishlist-text {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="topbar-left">
+            <a href="https://cenullum.com/" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                Home
+            </a>
+            <a href="../" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Blog
+            </a>
+        </div>
+        <div class="lang-switcher">
+            <button class="lang-btn" data-lang="tr">TR</button>
+            <button class="lang-btn active" data-lang="en">EN</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="blog-header">
+            <h1 class="blog-title">Version 0.2.0: Spell Books, Crafting, Procedjinn and the Queen Bee</h1>
+            <div class="blog-meta">
+                <div class="meta-item">
+                    <span>📅</span>
+                    <span>2026-12-01</span>
+                </div>
+                <div class="meta-item">
+                    <span>⏱️</span>
+                    <span>5 min</span>
+                </div>
+                <span class="blog-category">Mine Mage Minion</span>
+            </div>
+        </div>
+
+        <article class="blog-body">
+            <div class="wishlist-box">
+                <img src="../../mine_mage_minion.webp" alt="Mine Mage Minion" class="wishlist-cover">
+                <div class="wishlist-text">
+                    <p class="wishlist-sub">Mine Mage Minion is coming to Steam. Wishlist it to get notified!</p>
+                    <a href="https://store.steampowered.com/app/4580790/Mine_Mage_Minion/?utm_source=cenullum.com&amp;utm_campaign=blog_mmm_update_020" target="_blank" rel="noopener" class="btn wishlist-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.98 0C5.68 0 .52 4.86.04 11.04l6.43 2.66a3.4 3.4 0 0 1 1.92-.59h.19l2.86-4.15v-.06a4.53 4.53 0 1 1 4.53 4.53h-.1l-4.08 2.91v.16a3.4 3.4 0 0 1-6.73.68L.44 15.4A12 12 0 1 0 11.98 0zM7.54 18.21l-1.47-.61a2.55 2.55 0 1 0 1.4-3.47l1.52.63a1.88 1.88 0 0 1-1.45 3.45zm11.41-9.3a3.02 3.02 0 1 0-6.04 0 3.02 3.02 0 0 0 6.04 0zm-5.28 0a2.27 2.27 0 1 1 4.54 0 2.27 2.27 0 0 1-4.54 0z"/></svg>
+                        Wishlist on Steam
+                    </a>
+                </div>
+            </div>
+
+<section class="post-section">
+<figure><img src="media/01_procedjinn.gif" alt="Procedjinn" class="blog-image"></figure>
+<h2>Procedjinn, the djinn merchant</h2>
+<p>At the start of every mining round a magic lamp lands near you. Rub it with E and Procedjinn comes out.</p>
+<ul>
+<li>He sells three freshly made items every round, plus a shelf of runes and parts. You get one free restock per mining round.</li>
+<li>He trades minerals for one another and buys items from your bag.</li>
+<li>His prices move every round like a small stock market. Sometimes news makes a price jump or crash. The Market Prices screen shows the last few rounds.</li>
+<li>His Tips &amp; Tricks button has 37 tips, and they show your own key bindings.</li>
+<li>Time stops while you talk to him.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<figure><img src="media/02_loot.gif" alt="Generated loot" class="blog-image" loading="lazy"></figure>
+<h2>Generated loot</h2>
+<p>Most new items are built from parts, so no two are the same.</p>
+<ul>
+<li><strong>Guns</strong> have a body (pistol, revolver, burst pistol, submachine gun, rifle, shotgun, sniper rifle or wand), a barrel, a stock, a magazine, a grip, a sight and a finish. The ammo type changes the sound and the colour of the muzzle flash. Shotguns get a ring crosshair.</li>
+<li><strong>Melee weapons:</strong> daggers, swords, greatswords, maces, axes and hammers in ten materials.</li>
+<li><strong>Tools:</strong> picks, mattocks, sledgehammers and chisels.</li>
+<li>Rare weapons can carry a <strong>perk</strong>: Explosive, Vampiric, Deadeye, Greedy, Excavator or Hair Trigger. Weapons can land <strong>critical hits</strong>.</li>
+<li><strong>New gear slots:</strong> two rings on every finger (twenty in total), three necklaces and a robe. They add stats like damage, mining power, crits, dodge, luck and more coins.</li>
+<li>Five rarities from Common to Legendary, and item levels that grow every round.</li>
+<li>Item cards explain every stat in plain words and show the real numbers.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<figure><img src="media/03_robes.gif" alt="Robes" class="blog-image" loading="lazy"></figure>
+<h2>Robes</h2>
+<ul>
+<li>Every robe is drawn as the wizard wearing it, from 8 sides, and slowly turns in its slot.</li>
+<li>The rarer the robe, the more detail: trim, gems, stars on the hat, patterns, a metal mantle, and gold trim with glowing runes on legendaries.</li>
+<li>About one robe in a hundred is shiny: Gold, Chrome, Rainbow or Void.</li>
+<li>Press <strong>F5</strong> for the new third-person camera and see your mage wearing it.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<figure><img src="media/04_chests-ezgif.com-optimize.gif" alt="Chests" class="blog-image" loading="lazy"></figure>
+<h2>Chests, keys and mimics</h2>
+<ul>
+<li>There are 17 chests. They drop from broken blocks, mineral veins and meteors. Some need an Iron, Golden, Crystal or Demon key.</li>
+<li>Opening a chest plays a short show: sparks, a pillar of light and a reel for every item.</li>
+<li>Chests without a lock can be a <strong>mimic</strong>. The mimic is now a mini boss: it throws cubes, calls cubes down from the sky and leaps onto you. Every attack is marked on the ground first.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<figure><img src="media/06_runes.gif" alt="Runes" class="blog-image" loading="lazy"></figure>
+<h2>Crafting and runes</h2>
+<p>The inventory has a new <strong>Crafting</strong> tab with a bench.</p>
+<ul>
+<li><strong>Runes</strong> are permanent bonuses you carve into an item&#x27;s sockets. Uncommon and rare items have one socket, epic two, legendary three. Runes come in five tiers.</li>
+<li><strong>Dismantle</strong> an item into its parts and runes, <strong>build</strong> a new one from parts, or <strong>refit</strong> a weapon by swapping a single part.</li>
+<li>A <strong>recipe list</strong> shows everything your bag can build. Click one and its pieces are laid on the bench. A see-through preview shows the result before you build.</li>
+<li>The <strong>&quot;!&quot;</strong> button on the bench opens animated examples of every bench action.</li>
+<li>Special runes: <strong>Whirling Axes</strong> and <strong>Lightning</strong> for necklaces, <strong>Mini Minion</strong> for rings (a small minion guards whoever wears it), <strong>Mender</strong> and <strong>Pathfinder</strong>.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<figure><img src="media/07_books.gif" alt="Spell books" class="blog-image" loading="lazy"></figure>
+<h2>Spell books and mana</h2>
+<ul>
+<li>Spell books have their own slot. Cast with <strong>F</strong>. A second book slot (cast with <strong>G</strong>) comes from the upgrades.</li>
+<li>Mana fills up slowly on its own and faster while you dig.</li>
+<li><strong>13 spells:</strong> Fireball, Earthquake, Golden Touch, Stone Wall, Meteor Shower, Frost Nova, Chain Lightning, War Cry, Ghost Minion, Possession, Blink, Totem Call and Slow Time.</li>
+<li>A book&#x27;s spell is a rune. Carve a spell rune into a blank book at the bench. Better books and higher rune tiers make the spell stronger.</li>
+<li>New <strong>Magic</strong> tab in the upgrades, and new mana nodes in the Legacy tree.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<figure><img src="media/09_golems.png" alt="Golems" class="blog-image" loading="lazy"></figure>
+<figure><img src="media/10_queen_bee.png" alt="Queen Bee" class="blog-image" loading="lazy"></figure>
+<h2>New enemies and the Queen Bee</h2>
+<ul>
+<li><strong>Golems</strong> (Stone, Mineral and Magma) climb out of the ground, walk slowly and hit hard. Beat one and it bursts into minerals.</li>
+<li><strong>Bees</strong> flash red, then dash at the spot where they last saw you. Step aside and they miss.</li>
+<li>A vulture that survives an attack wave comes back as an <strong>Angry Vulture</strong>: red, tougher and faster.</li>
+<li>Two deeper layers: <strong>Boulder</strong> and <strong>Magma Stone</strong>.</li>
+<li><strong>The demo now ends with a real Queen Bee fight</strong> under the Magma Stone. She has bee rain, sword and hammer strikes, a charge, a bee wall, a shield of bees and a ground slam, all warned on the ground first. Beat her to finish the demo.</li>
+<li>The first time you meet an enemy, it gets a short comic-style introduction. The new <strong>Encyclopedia</strong> in the main menu lists enemies, items, runes and fossils.</li>
+<li>New setting: <strong>Enemy Health Bars</strong>, on by default.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<figure><img src="media/11_totem.png" alt="Totem" class="blog-image" loading="lazy"></figure>
+<h2>Totem, Drill and Pet</h2>
+<ul>
+<li><strong>Totem:</strong> build it, pick it up with E and put it down anywhere. Fill its slots with crystals: grey slows enemies, blue shoots them, red heals you and your minions. It burns minerals as fuel.</li>
+<li><strong>Drill:</strong> a small machine on treads that digs the top layer row by row on its own.</li>
+<li><strong>Pet:</strong> a winged cat, dog or parrot. It catches you when you fall off the island, heals you, can carry one of your guns and plants mineral seeds.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<h2>Minions</h2>
+<ul>
+<li>Hold the middle mouse button for an order wheel: Follow me, Go there, Back to work. A quick middle click sends them to the block you look at.</li>
+<li>Minions can wear two rings and a necklace. The inventory&#x27;s new <strong>Minions</strong> tab lets you equip them.</li>
+<li>Minions and vultures were redrawn as pixel-art sprites.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<h2>Between runs: Amber, Legacy and fossils</h2>
+<ul>
+<li>Dying is no longer a full reset. Every enemy you killed becomes one <strong>Amber</strong> when you die.</li>
+<li>Spend Amber in the <strong>Legacy</strong> tree on permanent upgrades: health, damage, mining, a starting kit, Frost and Spark minions, <strong>Heirlooms</strong> (keep up to 3 items for the next run) and <strong>Loyal Minions</strong> (keep up to 3 minions).</li>
+<li><strong>30 real dinosaurs</strong> are buried in the ground, five pieces each. Finish a skeleton to learn what you found and earn Amber.</li>
+<li>A new death screen shows what the run came to. <strong>Download Statistics</strong> saves a full report of the run as a web page with charts.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<figure><img src="media/13_aura_mining.png" alt="Aura Mining" class="blog-image" loading="lazy"></figure>
+<h2>Mining</h2>
+<ul>
+<li><strong>Mineral veins:</strong> crystals growing on blocks. Break the block for extra minerals.</li>
+<li><strong>Meteor showers</strong> start from the second mining phase. Shoot the meteors down for loot.</li>
+<li><strong>Aura Mining</strong> upgrade: blocks around you break as you walk.</li>
+<li><strong>Gun Mining:</strong> your shots chip at blocks too.</li>
+<li>The <strong>Magnet</strong> upgrade now matters: loot only flies to you inside its range.</li>
+<li>The upgrade menu is now a <strong>skill tree</strong> of spinning cubes.</li>
+<li>The bag starts with 20 slots, and the <strong>Backpack</strong> upgrade opens more. A bin next to the coins destroys items.</li>
+</ul>
+</section>
+
+<section class="post-section">
+<h2>Look and feel</h2>
+<ul>
+<li><strong>Kill and break combos:</strong> a comic bubble counts your streak and heats up as it grows.</li>
+<li>Square screen transitions, pixel-art hand cursors, bouncy buttons and tooltips.</li>
+<li>Clouds turn see-through when you fly close.</li>
+<li>A loadout card in the top-left shows both of your hand sets.</li>
+<li>The wave timer is now a square.</li>
+</ul>
+</section>
+
+<p class="post-outro">Thanks for playing! If you find a bug or have an idea, let us know in the Steam discussions or on Discord.</p>
+
+            <div class="wishlist-box bottom">
+                <img src="../../mine_mage_minion.webp" alt="Mine Mage Minion" class="wishlist-cover">
+                <div class="wishlist-text">
+                    <p class="wishlist-sub">Liked the update? A wishlist helps the game a lot.</p>
+                    <a href="https://store.steampowered.com/app/4580790/Mine_Mage_Minion/?utm_source=cenullum.com&amp;utm_campaign=blog_mmm_update_020" target="_blank" rel="noopener" class="btn wishlist-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.98 0C5.68 0 .52 4.86.04 11.04l6.43 2.66a3.4 3.4 0 0 1 1.92-.59h.19l2.86-4.15v-.06a4.53 4.53 0 1 1 4.53 4.53h-.1l-4.08 2.91v.16a3.4 3.4 0 0 1-6.73.68L.44 15.4A12 12 0 1 0 11.98 0zM7.54 18.21l-1.47-.61a2.55 2.55 0 1 0 1.4-3.47l1.52.63a1.88 1.88 0 0 1-1.45 3.45zm11.41-9.3a3.02 3.02 0 1 0-6.04 0 3.02 3.02 0 0 0 6.04 0zm-5.28 0a2.27 2.27 0 1 1 4.54 0 2.27 2.27 0 0 1-4.54 0z"/></svg>
+                        Wishlist on Steam
+                    </a>
+                </div>
+            </div>
+
+            <div class="rss-row">
+                <a href="../" class="btn">← All Blog Posts</a>
+                <a href="../../rss.xml" class="btn">
+                    <img src="../../rss_feed_logo.svg" alt="RSS" style="width:16px;height:16px;">
+                    RSS Feed
+                </a>
+            </div>
+        </article>
+    </div>
+
+    <script>
+        (function () {
+            const saved = localStorage.getItem('selectedLanguage') || 'en';
+            applyLang(saved);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const lang = this.getAttribute('data-lang');
+                    applyLang(lang);
+                    localStorage.setItem('selectedLanguage', lang);
+                });
+            });
+
+            function applyLang(lang) {
+                document.querySelectorAll('.lang-btn').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+                });
+                document.documentElement.lang = lang;
+            }
+        })();
+    </script>
+</body>
+
+</html>
